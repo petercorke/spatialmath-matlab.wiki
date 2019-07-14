@@ -16,8 +16,8 @@ and pose
 The Toolbox also provides functions for manipulating these datatypes, converting between them, composing them, graphically displaying them, and transforming points and velocities.
 
 The Toolbox supports two ways of working:
-1. using [native MATLAB matrices](matrix_functions)
-2. using [MATLAB classes](classes)
+1. using [native MATLAB matrices](Matrix-functions)
+2. using [MATLAB classes](Classes)
 
 
 # References:
