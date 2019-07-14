@@ -69,13 +69,16 @@ We can return a sequence of rotation matrices
 ```
 which is a sequence of twenty one 2&times;2 rotation matrices smoothly changing from `R1` to `R2`.
 
-Consider a point defined with respect to the frame {A}
+Consider a coordinate frame {A}
 ```matlab
 >> A = rot2(45, 'deg')
 A =
     0.7071   -0.7071
     0.7071    0.7071
 >> trplot2(A, 'frame', 'A')
+```
+and a point defined with respect to the world
+```matlab
 >> P = [0 1]'
 P =
      0
@@ -84,7 +87,8 @@ P =
 ```
 
 ![2D coordinate frame and point](figs/frame2d-1.png)
-Now the position of the point _with respect to_ the world frame is
+
+Now the position of the point _with respect to_ frame {A} is
 ```matlab
 >> A'*P
 ans =
@@ -96,7 +100,7 @@ which can be easily verified.
 
 ### Pose SE(2)
 
-To represent position (as well as rotation) we need to use a slightly bigger matrix: a 3&tmes;3 homogeneous transformation matrix.  To represent a displacement of 2 in the x-direction and 3 in the y-direction is simply
+To represent position (as well as rotation) we need to use a slightly bigger matrix: a 3&times;3 homogeneous transformation matrix.  To represent a displacement of 2 in the x-direction and 3 in the y-direction is simply
 ```matlab
 >> T = transl2([2, 3])
 T =
@@ -124,22 +128,24 @@ A =
     0.5000    0.8660    3.0000
          0         0    1.0000
 ```
-which, reading left to right, is a translation by 2 in the x-direction and 3 in the y-direction _then_ a rotation by 30 degrees (the function `trot2` is like `rot2` but it returns a 3&tmes;3 homogeneous transformation matrix rather than a 2&tmes;2 rotation matrix, with the translational part set to zero).
-
-![2D coordinate frame and point](figs/frame2d-5.png)
-
-Consider a point defined with respect to the frame {A}
+which, reading left to right, is a translation by 2 in the x-direction and 3 in the y-direction _then_ a rotation by 30 degrees (the function `trot2` is like `rot2` but it returns a 3&times;3 homogeneous transformation matrix rather than a 2&times;2 rotation matrix, with the translational part set to zero).
+We can plot this frame
 ```matlab
 >> trplot2(A, 'frame', 'A')
+```
+
+Consider a point defined with respect to the world frame
+```matlab
 >> P = [2 4]'
 P =
      2
      4
 >> plot_point(P, 'label', 'P')
 ```
-which is shown above
 
-Now the position of the point _with respect to_ the world frame is
+![2D coordinate frame and point](figs/frame2d-5.png)
+
+Now the position of the point _with respect to_ the frame {A} is
 ```matlab
 >> inv(A)*[P; 1]   % convert P to homogeneous form
 ans =
@@ -147,17 +153,23 @@ ans =
     0.8660
     1.0000
 ```
-which is a homogeneous vector -- the equivalent Euclidean vector is simply the first two elements, and this result can be easily verified from the figure above.  Note that the inverse of an SE(2) matrix is the regular matrix inverse, not the transpose.
+which is a homogeneous vector -- the equivalent Euclidean vector is simply the first two elements, and this result can be easily verified from the figure above.  Note that the inverse of an SE(2) matrix is the regular matrix inverse, not the transpose (that trick only applies to orthogonal matrices).
 
-To handle the conversion to and from homogeneous vector format we can use the Toolbox helper function
-
+To handle the conversion to and from homogeneous vector format we can use some Toolbox helper functions
+```matlab
+>> h2e(inv(A)*e2h(P)
+ans =
+    0.5000
+    0.8660
+```
+where `h2e` and `e2h` convert between Euclidean and homogeneous coordinates.  Even simpler is
 ```matlab
 >> homtrans(inv(A), P)
 ans =
     0.5000
     0.8660
 ```
-
+which applies the first argument, an SE(2) transformation, to the point `P`.  Note that in all these examples if `P` was a set of points (one point per column) then the result will be a set of transformed points, one per column.
 
 ## 3D
 
