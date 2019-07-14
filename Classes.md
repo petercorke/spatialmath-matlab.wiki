@@ -51,9 +51,9 @@ R =
   Name      Size            Bytes  Class    Attributes
   R         1x1                32  SO2 
 ```
-which is a MATLAB object -- an instance of the SO2 class.  The result appears identical to that obtained using the `rot2` function.
+which is a MATLAB object -- an instance of the SO2 class.  The result _appears_ identical to that obtained using the `rot2` function.
 
-It is important to remember that R is an object not a matrix.  The matrix can be obtained by
+It is important to remember that R is an object not a matrix.  A regular MATLAB matrix can be obtained by
 ```matlab
 >> double(R)   % or R.R
 ans =
@@ -103,7 +103,7 @@ We can return a sequence of rotation matrices
 ```
 which is a sequence of twenty one `SO2` objects smoothly changing from `R1` to `R2`.
 
-Consider a point defined with respect to the frame {A}
+Consider an arbitrary rotation defining a frame {A} and point defined with respect to the world frame
 ```matlab
 >> A = SO2(45, 'deg')
 A =
@@ -118,7 +118,7 @@ P =
 ```
 
 ![2D coordinate frame and point](figs/frame2d-1.png)
-Now the position of the point _with respect to_ the world frame is
+Now the position of the point _with respect to_ the frame {A} is
 ```matlab
 >> A'*P
 ans =
