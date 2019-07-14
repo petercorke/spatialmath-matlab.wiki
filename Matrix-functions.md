@@ -10,7 +10,9 @@ You should use these matrix functions if:
 - you want to use Simulink, the signals can be scalars or matrices, but not (yet) objects
 - you want to use Octave ([Octave 5](https://www.gnu.org/software/octave/) supports classes but the supported syntax is not entirely the same as MATLAB)
 
-We use orthogonal rotation matrices (belonging to SO(2) or SO(3)) or homogeneous transformation matrices (belonging to SE(2) or SE(3)).  A sequence of matrices, perhaps representing some rotating or translating body, is represented by a stack of matrices, a 3-dimensional matrix, and we use the third index to denote the position in the sequence.
+We use orthogonal rotation matrices &ndash; belonging to the groups SO(2) or SO(3)&ndash; or homogeneous transformation matrices &ndash;belonging to the groups SE(2) or SE(3).  These are matrices with particular structure and properties &ndash; a subset of all possible real matrices.
+
+A sequence of matrices, perhaps representing some rotating or translating body, is represented by a stack of matrices, a 3-dimensional matrix, and we use the third index to denote the position in the sequence.
 
 ## 2D
 
