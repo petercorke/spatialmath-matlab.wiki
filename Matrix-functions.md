@@ -71,6 +71,8 @@ We can return a sequence of rotation matrices
 ```
 which is a sequence of twenty one 2&times;2 rotation matrices smoothly changing from `R1` to `R2`.
 
+### Transforming points between coordinate frames
+
 Consider a coordinate frame {A}
 ```matlab
 >> A = rot2(45, 'deg')
@@ -97,7 +99,7 @@ ans =
     0.7071
     0.7071
 ```
-which can be easily verified.
+which can be verified by inspection.
 
 ### Lie algebra so(2)
 If we take the matrix logarithm of a rotation matrix we find
@@ -157,6 +159,8 @@ We can plot this frame
 ```matlab
 >> trplot2(A, 'frame', 'A')
 ```
+
+### Transforming points between coordinate frames
 
 Consider a point defined with respect to the world frame
 ```matlab
