@@ -14,6 +14,8 @@ We use orthogonal rotation matrices &ndash; belonging to the groups SO(2) or SO(
 
 A sequence of matrices, perhaps representing some rotating or translating body, is represented by a stack of matrices, a 3-dimensional matrix, and we use the third index to denote the position in the sequence.
 
+Jump to description of functions for operations in [2D](#2d) or [3D](#3d).
+
 ## 2D
 
 Many problems in robotics, particularly in mobile robotics, can be considered in terms of position and orientation in the plane.  In 2D:
@@ -47,7 +49,7 @@ We can think of this matrix as defining a new coordinate frame, rotated counter-
 ```
 or animate the motion from the world frame to the rotated frame with
 ```matlab
->>> tranimate2(R)
+>> tranimate2(R)
 ```
 
 ![Animation produced by tranimate2('movie')](figs/anim2.gif)
@@ -97,6 +99,28 @@ ans =
 ```
 which can be easily verified.
 
+### Lie algebra so(2)
+If we take the matrix logarithm of a rotation matrix we find
+```matlab
+>> logm(A)
+ans =
+         0   -0.7854
+    0.7854         0
+```
+we obtain a skew-symmetric matrix with a single unique element
+```matlab
+>> vex(ans)
+ans =
+    0.7854
+```
+which is &pi;/4 the rotation angle.  In fact we can create a rotation matrix by exponentiating a skew-symmetric matrix
+```matlab
+>> trexp2( skew(pi/4) )
+ans =
+    0.7071   -0.7071
+    0.7071    0.7071
+```
+where `trexp2` is an efficient version of matrix exponentiation for skew-symmetric matrices.  The skew-symmetric matrix is referred to as the Lie algebra, mathematical group so(2), of the Lie group SO(2).
 
 ### Pose SE(2)
 
@@ -171,6 +195,29 @@ ans =
 ```
 which applies the first argument, an SE(2) transformation, to the point `P`.  Note that in all these examples if `P` was a set of points (one point per column) then the result will be a set of transformed points, one per column.
 
+### Lie algebra so(2)
+If we take the matrix logarithm of a rotation matrix we find
+```matlab
+>> logm(A)
+ans =
+         0   -0.7854
+    0.7854         0
+```
+we obtain a skew-symmetric matrix with a single unique element
+```matlab
+>> vex(ans)
+ans =
+    0.7854
+```
+which is &pi;/4 the rotation angle.  In fact we can create a rotation matrix by exponentiating a skew-symmetric matrix
+```matlab
+>> trexp2( skew(pi/4) )
+ans =
+    0.7071   -0.7071
+    0.7071    0.7071
+```
+where `trexp2` is an efficient version of matrix exponentiation for skew-symmetric matrices.  The skew-symmetric matrix is referred to as the Lie algebra, mathematical group so(2), of the Lie group SO(2).
+
 ## 3D
 
 Many problems in physics and robotics involve objects in everyday 3D space.
@@ -232,6 +279,44 @@ We can return a sequence of rotation matrices
 ```
 which is a sequence of twenty one 3&times;3 rotation matrices smoothly changing from `R1` to `R2`.
 
+### Lie algebra so(3)
+If we take the matrix logarithm of a rotation matrix we find
+```matlab
+>> trlog(R1)
+ans =
+         0         0         0
+         0         0   -0.3491
+         0    0.3491         0
+```
+we obtain a skew-symmetric matrix with three unique elements
+```matlab
+>> vex(ans)
+ans =
+    0.3491
+         0
+         0
+>> ans*180/pi
+ans =
+   20.0000
+         0
+         0
+```
+which is the rotation about the x-, y- and z-axes respectively. In fact we could create a rotation matrix by exponentiating a skew-symmetric matrix
+```matlab
+>> trexp( skew([0 pi/4 0]) )
+ans =
+    0.7071         0    0.7071
+         0    1.0000         0
+   -0.7071         0    0.7071
+
+>> roty(pi/4)
+ans =
+    0.7071         0    0.7071
+         0    1.0000         0
+   -0.7071         0    0.707
+```
+in this case creating a rotation of &pi;/4 about the y-axis (second element of the vector).
+Note that `trlog` and `trexp` are efficient versions of matrix logarithm and exponentiation for matrices of this type.  The skew-symmetric matrix is referred to as the Lie algebra, mathematical group so(3), of the Lie group SO(3).
 
 ### Pose SE(3)
 
